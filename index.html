@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Porte de l'Univers - Ebook Scientifique</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+
+        .nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav a:hover {
+            color: #3b82f6;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 120px 0 80px;
+            text-align: center;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+            color: white;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #f8fafc 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero .subtitle {
+            font-size: 1.3rem;
+            color: #cbd5e1;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .hero .author {
+            font-size: 1.1rem;
+            color: #94a3b8;
+            margin-bottom: 40px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(59, 130, 246, 0.4);
+        }
+
+        /* Main Content */
+        .main-content {
+            background: white;
+            margin: -40px auto 0;
+            border-radius: 20px 20px 0 0;
+            padding: 60px 0;
+            box-shadow: 0 -20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .content-section {
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #1e293b;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .chapter {
+            background: #f8fafc;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 40px;
+            border-left: 5px solid #3b82f6;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .chapter h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: #1e293b;
+            margin-bottom: 20px;
+        }
+
+        .chapter p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #475569;
+            margin-bottom: 20px;
+        }
+
+        .equation {
+            background: #1e293b;
+            color: #f8fafc;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            text-align: center;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .image-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .image-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .image-caption {
+            font-style: italic;
+            color: #64748b;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+
+        .toc {
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .toc h2 {
+            font-family: 'Playfair Display', serif;
+            color: #1e293b;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .toc ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .toc li {
+            padding: 10px 0;
+            border-bottom: 1px solid #cbd5e1;
+        }
+
+        .toc li:last-child {
+            border-bottom: none;
+        }
+
+        .toc a {
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .toc a:hover {
+            color: #1d4ed8;
+        }
+
+        .conclusion {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            color: white;
+            padding: 60px 40px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .conclusion h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .conclusion p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .quote {
+            font-style: italic;
+            font-size: 1.3rem;
+            color: #94a3b8;
+            border-left: 3px solid #3b82f6;
+            padding-left: 20px;
+            margin: 30px 0;
+        }
+
+        .download-section {
+            background: #f8fafc;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .download-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+        }
+
+        .download-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(16, 185, 129, 0.4);
+        }
+
+        /* Footer */
+        .footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer p {
+            margin-bottom: 10px;
+        }
+
+        .social-links {
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            color: #94a3b8;
+            font-size: 1.5rem;
+            margin: 0 15px;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: #3b82f6;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .nav {
+                display: none;
+            }
+            
+            .chapter {
+                padding: 20px;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">BLACKHOLE ACADEMY</div>
+                <nav class="nav">
+                    <a href="#introduction">Introduction</a>
+                    <a href="#chapitres">Chapitres</a>
+                    <a href="#conclusion">Conclusion</a>
+                    <a href="#download">Télécharger</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>La Porte de l'Univers</h1>
+            <p class="subtitle">Découvrez ce que la physique ne peut encore expliquer</p>
+            <p class="author">BLACKHOLE ACADEMY<br>
+            <em>Au service de la science, du savoir et de la découverte</em></p>
+            <a href="#introduction" class="cta-button">Explorer l'Univers</a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Table of Contents -->
+            <section class="toc">
+                <h2><i class="fas fa-list"></i> Table des Matières</h2>
+                <ul>
+                    <li><a href="#chapitre1">1. Naissance d'un trou noir : de l'étoile à la singularité</a></li>
+                    <li><a href="#chapitre2">2. Structure : horizon, singularité et disque d'accrétion</a></li>
+                    <li><a href="#chapitre3">3. Relativité et courbure de l'espace-temps</a></li>
+                    <li><a href="#chapitre4">4. Observations modernes : LIGO, Event Horizon Telescope</a></li>
+                    <li><a href="#chapitre5">5. Mystères et avenues futures</a></li>
+                    <li><a href="#chapitre6">6. Applications, rôle cosmologique et perspectives</a></li>
+                </ul>
+            </section>
+
+            <!-- Introduction -->
+            <section id="introduction" class="content-section">
+                <h2 class="section-title">Introduction</h2>
+                <div class="chapter">
+                    <p>Les trous noirs sont parmi les objets les plus fascinants et mystérieux de l'Univers. Ce petit ebook de 10 pages vise à fournir une introduction nette, pédagogique et conforme aux standards scientifiques pour un lecteur curieux (niveau lycée--début universitaire).</p>
+                    <p>Nous alternerons explications qualitatives, équations essentielles, schémas explicatifs et références pour vous guider dans l'exploration de ces merveilles cosmiques qui défient notre compréhension de la physique.</p>
+                </div>
+            </section>
+
+            <!-- Chapter 1 -->
+            <section id="chapitre1" class="content-section">
+                <div class="chapter">
+                    <h3><i class="fas fa-star"></i> Chapitre 1 : Naissance d'un trou noir : de l'étoile à la singularité</h3>
+                    <p>La formation d'un trou noir se produit quand une étoile massive arrive au terme de son évolution et que la pression de dégénérescence et les forces internes ne peuvent plus contrer la gravité. Si la masse résiduelle dépasse une certaine limite (quelques fois la masse solaire), la contraction conduit à la formation d'un horizon des événements.</p>
+                    
+                    <div class="equation">
+                        <strong>Rayon de Schwarzschild :</strong><br>
+                        r<sub>s</sub> = 2GM/c²
+                    </div>
+                    
+                    <p>C'est la distance critique autour d'une masse ponctuelle à l'intérieur de laquelle la vitesse de libération dépasse la vitesse de la lumière.</p>
+                    
+                    <div class="image-container">
+                        <img src="spacetime_curvature.png" alt="Courbure de l'espace-temps">
+                        <p class="image-caption">Représentation schématique de la courbure de l'espace-temps autour d'un trou noir</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chapter 2 -->
+            <section id="chapitre2" class="content-section">
+                <div class="chapter">
+                    <h3><i class="fas fa-circle"></i> Chapitre 2 : Structure : horizon, singularité et disque d'accrétion</h3>
+                    <p>Autour d'un trou noir actif, la matière formant un disque d'accrétion chauffe et émet un rayonnement puissant, souvent dans les X et gamma. La structure générale comprend :</p>
+                    <ul style="margin: 20px 0; padding-left: 20px;">
+                        <li><strong>L'horizon des événements</strong> : frontière à l'intérieur de laquelle rien ne peut s'échapper</li>
+                        <li><strong>La singularité</strong> : lieu où les grandeurs classiques (densité, courbure) divergeraient selon la relativité générale</li>
+                        <li><strong>Le disque d'accrétion</strong> : matière chauffée par frottement et effet gravitationnel</li>
+                    </ul>
+                    
+                    <div class="image-container">
+                        <img src="accretion_disk.png" alt="Disque d'accrétion">
+                        <p class="image-caption">Vue schématique d'un trou noir et de son disque d'accrétion</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chapter 3 -->
+            <section id="chapitre3" class="content-section">
+                <div class="chapter">
+                    <h3><i class="fas fa-wave-square"></i> Chapitre 3 : Relativité et courbure de l'espace-temps</h3>
+                    <p>La description la plus précise des trous noirs provient de la relativité générale d'Einstein. Les équations d'Einstein décrivent comment la matière et l'énergie courbent l'espace-temps :</p>
+                    
+                    <div class="equation">
+                        <strong>Équations d'Einstein :</strong><br>
+                        G<sub>μν</sub> + Λg<sub>μν</sub> = (8πG/c⁴)T<sub>μν</sub>
+                    </div>
+                    
+                    <p>La métrique de Schwarzschild, solution statique et sphérique, s'écrit :</p>
+                    
+                    <div class="equation">
+                        <strong>Métrique de Schwarzschild :</strong><br>
+                        ds² = -(1-r<sub>s</sub>/r)c²dt² + (1-r<sub>s</sub>/r)⁻¹dr² + r²dΩ²
+                    </div>
+                    
+                    <p>Près de l'horizon, les coordonnées temporelles et radiales échangent leur signature caractéristique, ce qui explique la "capture" des trajectoires.</p>
+                </div>
+            </section>
+
+            <!-- Chapter 4 -->
+            <section id="chapitre4" class="content-section">
+                <div class="chapter">
+                    <h3><i class="fas fa-telescope"></i> Chapitre 4 : Observations modernes : LIGO, Event Horizon Telescope</h3>
+                    <p>Les trous noirs ne sont pas que théorie : des observations directes et indirectes confirment leur existence.</p>
+                    
+                    <div class="image-container">
+                        <img src="gravitational_lensing.png" alt="Lentille gravitationnelle">
+                        <p class="image-caption">Effet de lentille gravitationnelle observé autour d'un trou noir</p>
+                    </div>
+                    
+                    <p><strong>Découvertes récentes :</strong></p>
+                    <ul style="margin: 20px 0; padding-left: 20px;">
+                        <li>Les détecteurs d'ondes gravitationnelles (LIGO/Virgo/KAGRA) ont mesuré la coalescence de trous noirs binaires</li>
+                        <li>L'Event Horizon Telescope (EHT) a produit la première image résolue de l'environnement proche d'un trou noir (M87* en 2019, puis Sgr A*)</li>
+                        <li>Signatures observables : profils d'émission X, spectres du disque, effets de lentille gravitationnelle</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Chapter 5 -->
+            <section id="chapitre5" class="content-section">
+                <div class="chapter">
+                    <h3><i class="fas fa-question-circle"></i> Chapitre 5 : Mystères et avenues futures</h3>
+                    <p>Plusieurs questions restent ouvertes : la nature de la singularité, la résolution quantique de l'horizon, l'information des trous noirs et l'évaporation de Hawking.</p>
+                    
+                    <div class="equation">
+                        <strong>Température de Hawking :</strong><br>
+                        T<sub>H</sub> = ℏc³/(8πGk<sub>B</sub>M)
+                    </div>
+                    
+                    <p><strong>Le paradoxe de l'information</strong> questionne si l'information physique tombée dans un trou noir est perdue au processus d'évaporation. De nombreuses propositions existent :</p>
+                    <ul style="margin: 20px 0; padding-left: 20px;">
+                        <li>Holographie</li>
+                        <li>Tribunes de complémentarité</li>
+                        <li>Modèles fuzzball</li>
+                        <li>Travaux en gravité quantique</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Chapter 6 -->
+            <section id="chapitre6" class="content-section">
+                <div class="chapter">
+                    <h3><i class="fas fa-globe"></i> Chapitre 6 : Applications, rôle cosmologique et perspectives</h3>
+                    <p>Les trous noirs jouent un rôle central dans la formation des galaxies, l'évolution des amas et la dynamique cosmique par leur énergie libérée. Les trous noirs supermassifs au centre des galaxies régulent la formation d'étoiles et influencent la structure à grande échelle.</p>
+                    
+                    <p>Les découvertes récentes du télescope James Webb Space Telescope ont révélé des trous noirs "presque nus" formés juste après le Big Bang, remettant en question nos modèles d'évolution cosmologique et suggérant l'existence de trous noirs primordiaux.</p>
+                </div>
+            </section>
+
+            <!-- Conclusion -->
+            <section id="conclusion" class="conclusion">
+                <h2>Conclusion</h2>
+                <p>Les trous noirs sont aujourd'hui au carrefour de l'astrophysique, de la relativité et de la physique quantique. Ils offrent un laboratoire naturel pour tester nos théories et pousser les frontières du savoir.</p>
+                <div class="quote">
+                    "La science avance à mesure que nous osons poser des questions au bord de l'inconnu."
+                </div>
+            </section>
+
+            <!-- Download Section -->
+            <section id="download" class="download-section">
+                <h2><i class="fas fa-download"></i> Télécharger l'ebook complet</h2>
+                <p>Obtenez la version complète de ce guide scientifique au format PDF</p>
+                <a href="#" class="download-button" onclick="downloadPDF()">
+                    <i class="fas fa-file-pdf"></i> Télécharger le PDF
+                </a>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p><strong>BLACKHOLE ACADEMY</strong></p>
+            <p>Au service de la science, du savoir et de la découverte</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+            </div>
+            <p style="margin-top: 20px; font-size: 0.9rem; color: #64748b;">
+                © 2024 BlackHole Academy. Tous droits réservés.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Download PDF function
+        function downloadPDF() {
+            alert('Le téléchargement du PDF sera disponible sous peu. Merci pour votre intérêt pour la science !');
+        }
+
+        // Header background on scroll
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(15, 23, 42, 0.98)';
+            } else {
+                header.style.background = 'rgba(15, 23, 42, 0.95)';
+            }
+        });
+    </script>
+</body>
+</html>
